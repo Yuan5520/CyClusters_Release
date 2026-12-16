@@ -3,8 +3,8 @@
 param([switch]$NoLaunch)
 
 $ErrorActionPreference = 'Stop'
-$uri = 'https://github.com/Yuan5520/CyClusters_Release/releases/download/v2.0.0-rc.4/CyClustersSetup.exe'
-$expected = '634D5B2282C435E08068DB7061CFCCC4D671731EEDE926E2E41D909F3B98B1C4'
+$uri = 'https://github.com/Yuan5520/CyClusters_Release/releases/download/v2.0.0-rc.5/CyClustersSetup.exe'
+$expected = 'B92184FD9592980D9C862276C82E528544E40B972A8A6472AA89A5CB4F8E8C86'
 $path = Join-Path $env:TEMP ('CyClusters-' + [Guid]::NewGuid().ToString('N') + '.exe')
 $previous = $ProgressPreference
 try {
@@ -21,7 +21,7 @@ try {
     $process = Start-Process @options
     $process.WaitForExit()
     if ($process.ExitCode -ne 0) { throw "CyClusters Setup failed ($($process.ExitCode))." }
-    Write-Host 'CyClusters v2.0.0-rc.4 installed. Use a new PowerShell window for cyc --help.'
+    Write-Host 'CyClusters v2.0.0-rc.5 installed. Use a new PowerShell window for cyc --help.'
 } finally {
     $ProgressPreference = $previous
     if (Test-Path -LiteralPath $path -PathType Leaf) { Remove-Item -LiteralPath $path -Force }
