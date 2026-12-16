@@ -1,6 +1,6 @@
 # 箫韶·编钟 Windows 客户端
 
-**v2.0.0-rc.5 · 邀请试用版**　[下载安装包](https://github.com/Yuan5520/CyClusters_Release/releases/download/v2.0.0-rc.5/CyClustersSetup.exe)
+**v2.0.0-rc.6 · 邀请试用版**　[下载安装包](https://github.com/Yuan5520/CyClusters_Release/releases/download/v2.0.0-rc.6/CyClustersSetup.exe)
 
 使用 64 位 Windows 10 或 11。安装包自带运行环境，按当前 Windows 用户安装，含桌面应用和 `cyc` 命令行。已在 x64 设备上验证，ARM64 包待实机验证。连接集群需要管理员分配账号或邀请，并能访问相应站点。
 
@@ -9,7 +9,7 @@
 如果管理员给了你「安装并连接」命令，直接使用那一行，站点会自动填入。只有完整邀请或单独的站点连接信息时，复制下面整行到 PowerShell。更新前先退出已打开的编钟窗口。
 
 ```powershell
-$p=Join-Path $env:TEMP ('CyClusters-'+[guid]::NewGuid()+'.exe'); Invoke-WebRequest -UseBasicParsing 'https://github.com/Yuan5520/CyClusters_Release/releases/download/v2.0.0-rc.5/CyClustersSetup.exe' -OutFile $p; if ((Get-FileHash $p -Algorithm SHA256).Hash -ne 'B92184FD9592980D9C862276C82E528544E40B972A8A6472AA89A5CB4F8E8C86') {throw 'SHA256 mismatch'}; Start-Process -FilePath $p
+$p=Join-Path $env:TEMP ('CyClusters-'+[guid]::NewGuid()+'.exe'); Invoke-WebRequest -UseBasicParsing 'https://github.com/Yuan5520/CyClusters_Release/releases/download/v2.0.0-rc.6/CyClustersSetup.exe' -OutFile $p; if ((Get-FileHash $p -Algorithm SHA256).Hash -ne '6B34AED56094C4E98F91FDEB4B44B79F56131269B175FF75F038F6479B9B927E') {throw 'SHA256 mismatch'}; Start-Process -FilePath $p
 ```
 
 命令会下载固定版本，核对 SHA-256 后启动安装。本站安装包尚未进行代码签名。若校验失败，停止安装并联系管理员。也可保存本仓库的 [Install.ps1](Install.ps1)，检查内容后在允许本地脚本的环境运行 `.\Install.ps1`。选项 `-NoLaunch` 只安装。新开 PowerShell 可执行 `cyc --help`。
@@ -35,10 +35,10 @@ $p=Join-Path $env:TEMP ('CyClusters-'+[guid]::NewGuid()+'.exe'); Invoke-WebReque
 - 在「账户与设置 → 用户管理 → 编辑」中，勾选「停用账号」再保存，可以临时关闭访问并保留设置。需要恢复时取消勾选并保存。
 - 「删除用户」是单独的永久操作，须二次确认。它会注销所有设备并删除账号授权。历史任务和结果保留，共享项目由站点所有者接管，原用户名不能再次使用。有未结束任务的用户、自己和站点所有者受保护。
 
-上传、下载、状态同步和重连各有预留连接。传输接近满载时会预建连接，空闲后自动回收。Windows 可同时接收 1 至 4 份结果，遇到失败会降低并发。客户端会压缩适合压缩的任务信息，列表未变化时只同步状态。传输中断后保留原请求编号，避免重复派发。若原提交电脑离线，站点可在直传重试后暂存结果，便于换机取回。
+上传、下载、状态同步和重连各有预留连接。传输接近满载且链路健康时，客户端会在总上限内预建备用连接。空闲后会自动回收。某个方向连续超时或收到服务繁忙的响应时，该方向会逐步延长重试间隔，先用一个实际请求确认恢复。Windows 可同时接收 1 至 4 份结果，遇到失败会降低并发。客户端会压缩适合压缩的任务信息，列表未变化时只同步状态。传输中断后保留原请求编号，避免重复派发。若原提交电脑离线，站点可在直传重试后暂存结果，便于换机取回。
 
 ## 卸载与核验
 
 在应用内退出账户，关闭窗口，再从 Windows 设置的「已安装的应用」中卸载编钟。已下载的结果、设备编号和待送任务保留。共享电脑应由管理员按本单位的资料管理流程清理。
 
-`CyClustersSetup.exe` 的 SHA-256 为 `b92184fd9592980d9c862276c82e528544e40b972a8a6472aa89a5cb4f8e8c86`。
+`CyClustersSetup.exe` 的 SHA-256 为 `6b34aed56094c4e98f91fdeb4b44b79f56131269b175ff75f038f6479b9b927e`。
