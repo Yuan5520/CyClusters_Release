@@ -9,7 +9,7 @@ $d=Join-Path $env:LOCALAPPDATA 'CyClusters\Packages';
 [void][IO.Directory]::CreateDirectory($d);
 $lock=[IO.File]::Open((Join-Path $d 'setup.lock'),'OpenOrCreate','ReadWrite','None');
 try {
-$h='5EF7A0E3A71B954347CD7725DDA7C32CBF5E359DC964C63CF1ACD4490054D76B'; $src='https://github.com/Yuan5520/CyClusters_Release/releases/download/v2.0.0-rc.8/CyClustersSetup.exe';
+$h='11097063181DD7E0D5F41935A79725EC52668B795101E80C5988E81F58918640'; $src='https://github.com/Yuan5520/CyClusters_Release/releases/download/v2.0.0-rc.9/CyClustersSetup.exe';
 $p=Join-Path $d 'CyClustersSetup.exe';
 $part="$p.partial"; $marker="$p.sha256"; $prior="$p.previous";
 $local=Join-Path (Get-Location).Path 'CyClustersSetup.exe';
